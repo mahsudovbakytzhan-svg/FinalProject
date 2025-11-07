@@ -37,7 +37,7 @@ async function fetchAndRenderNews() {
           <img class="img" src="${BASSE_URL}${news.thumbnail.startsWith('/')?'':'/'}${news.thumbnail}" alt="${news.title}">
         </div>
         <div class="main__conteiner">
-            <a href="./news.html?id = ${news.id}">
+            <a href="./news.html?id=${news.id}">
               <h2>${news.title}</h2>
               <p>${news.createdAt}.${news.category.name || " категория"}</p>
             </a>
@@ -76,8 +76,6 @@ button = document.getElementsByClassName('conteiner_button')[0];
 
 document.addEventListener('DOMContentLoaded',fetchAndRenderNews);
 document.addEventListener('DOMContentLoaded',logOut);
-
-
 
 
 

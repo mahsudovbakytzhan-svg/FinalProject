@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   formData.append('thumbnail', thumbnail);
 
    try{
-  const response = await fetch(`https://webfinalapi.mobydev.kz/news/1${newsId}`,{
+  const response = await fetch(`https://webfinalapi.mobydev.kz/news/${newsId}`,{
     method:'PUT',
     headers:{
       "Authorization": `Bearer ${authToken}`,
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.location.href = './index.html';
   }else{
     const ErrorResponse = await response.json();  
-    alert("ошибка при создании новости."+ (errorResponse.message || 'проверьте данные'));
+    alert("ошибка при создании новости."+ (ErrorResponse.message || 'проверьте данные'));
    
   }
 } catch(error){

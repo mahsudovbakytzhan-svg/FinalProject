@@ -1,5 +1,9 @@
 
 const authToken = localStorage.getItem("authToken");
+if (!authToken) {
+  alert("Жаңалық қосу үшін алдымен жүйеге кіріңіз!");
+  window.location.href = "./login.html";
+}
 
 const headerAuth = document.querySelector('.header_author');
 if (authToken) {
@@ -14,13 +18,15 @@ if (authToken) {
 document.querySelector('.button-blue').addEventListener('click', async (event) => {
   event.preventDefault();
 
-  const title = document.querySelector('.news_input').value.trim();
+  const title = document.querySelector('.news_input').value;
   const categoryId = document.querySelector('.news-categorya').value;
-  const content = document.querySelector('.news-contents').value.trim();
+  const content = document.querySelector('.news-contents').value;
   const thumbnail = document.querySelector('.cover-input').files[0];
 
+  
+
   if (!title || !categoryId || !content || !thumbnail) {
-    alert('Пожалуйста, заполните все поля');
+    alert('Барлық өрісті толтырыңыз');
     return;
   }
 
@@ -30,7 +36,7 @@ document.querySelector('.button-blue').addEventListener('click', async (event) =
   formData.append('content', content);
   formData.append('thumbnail', thumbnail);
 
-  try {
+ try {
     const response = await fetch('https://webfinalapi.mobydev.kz/news', {
       method: 'POST',
       headers: {
@@ -41,16 +47,15 @@ document.querySelector('.button-blue').addEventListener('click', async (event) =
     });
 
     if (response.ok) {
-      alert('Новость успешно создана');
+      alert('Жаңалық сәтті қосылды!');
       window.location.href = './index.html';
     } else {
-      const errorText = await response.text();
-      alert('Ошибка при создании новости: ' + errorText);
-      console.log('Ошибка:', errorText);
+      const errorData = await response.json();
+      alert('Қате: ' + JSON.stringify(errorData));
     }
   } catch (error) {
-    console.error('Ошибка сети:', error);
-    alert('Ошибка соединения с сервером');
+    alert('Серверге қосылу қатесі');
+    console.error(error);
   }
 });
 
